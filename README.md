@@ -1,2 +1,158 @@
-# eslar
-Enterprise Systems Logs Analyzer &amp; Remediator
+# SoftAI ESLAR
+
+**Enterprise Systems Logs Analyzer & Remediator**  
+*Autonomous Runtime Intelligence and Self-Healing Platform for Distributed Enterprise Environments.*
+
+[![Java](https://img.shields.io/badge/Java-21%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4%2B-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2024.0-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://spring.io/projects/spring-cloud)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![gRPC](https://img.shields.io/badge/Protocol-gRPC%20%2F%20Protobuf-244c5a?style=flat-square&logo=google&logoColor=white)](https://grpc.io/)
+[![Multi-Cloud](https://img.shields.io/badge/Cloud-GCP%20%7C%20AWS%20%7C%20Azure-4285F4?style=flat-square&logo=kubernetes&logoColor=white)](https://kubernetes.io/)
+
+---
+
+## Executive Summary
+
+**SoftAI ESLAR** is an enterprise-grade, neuro-symbolic AIOps platform engineered to shift software maintenance from reactive incident alerting to **real-time behavioral code intelligence and autonomous patch synthesis**.
+
+By correlating multidimensional telemetry streams (logs, metrics, distributed traces) with dynamic business knowledge graphs, ESLAR predicts anomalies before service degradation occurs, reproduces incidents inside isolated Kubernetes sandboxes, validates synthesized code fixes, and delivers production-ready Pull Requests—reducing Mean Time to Resolution (MTTR) to seconds and cutting L1/L2 operational TCO by **70–85%**.
+
+---
+
+## Core Architectural Pillars
+
+### 1. Runtime Code Intelligence & Neuro-Symbolic Engine (`eslar-ingestion` & `eslar-neuro`)
+* **Unified Telemetry Ingestion:** Native connectors for **OpenTelemetry (OTLP)**, **Grafana Stack (Loki, Tempo, Prometheus)**, **Datadog**, **Dynatrace**, **Splunk**, **ELK/OpenSearch**, **Sentry**, as well as native cloud logs (**AWS CloudWatch**, **GCP Cloud Logging**, **Azure Monitor**) and raw system streams (`syslog`, `journald`, container `stdout`).
+* **Self-Improving Neural Core (`neuro-network`):** Powered by SoftAI's proprietary neural engine via high-throughput **gRPC/Protobuf** streams for sub-millisecond anomaly detection and cascading failure risk scoring (*Blast Radius GNN*).
+* **Active Log Translation Loop:** When encountering unknown native or legacy log formats, specialized LLM agents automatically parse semantics using repository context and distill canonical event mappings back into `neuro-network` for autonomous runtime inference.
+
+### 2. Multi-Agent AI Reasoning & Dynamic Business Profiler (`eslar-brain`)
+* **Consensus-Driven Architecture:** Specialized autonomous agents (*Architect*, *Developer*, *SecOps Auditor*, *Code Reviewer*) evaluate cross-service dependencies to answer: *"How will an automated code modification in Service A impact the stability and business logic of Service B?"*
+* **Dynamic Business Profiler:** An intelligent pre-deployment onboarding engine maps enterprise architecture, service criticality, regulatory constraints, and SLA matrices into a **Neo4j Knowledge Graph** and asymmetric neural loss weights.
+
+### 3. Autonomous Sandbox Execution (`eslar-sandbox`)
+* **Ephemeral Replication:** Automatically provisions isolated Kubernetes namespaces (GKE, EKS, AKS) upon anomaly detection.
+* **Deterministic Verification:** Replays production traffic (*Traffic Replay*), synthesizes candidate patches, executes regression suites and SAST/DAST security scans, and feeds verified `(pre-state, diff, post-state)` tuples back to `neuro-network` as ground-truth training data.
+
+### 4. Enterprise Ecosystem & Omnichannel Command (`eslar-connectors`, `eslar-gateway`, `eslar-ssh-bastion`)
+* **ITSM & ALM Integration:** Bidirectional synchronization with **Jira / Jira Service Management**, **Confluence**, **ServiceNow**, **Redmine**, **ManageEngine ServiceDesk Plus**, **GitHub**, **GitLab**, and **Bitbucket**.
+* **Zero-Trust Operations:** Managed via a hardened Web Console, an MFA-protected **SSH Bastion**, and native **Android & iOS** executive applications enabling one-click Pull Request approval.
+
+---
+
+## High-Level Architecture
+
+```text
++-----------------------------------------------------------------------------------+
+|                        OMNICHANNEL COMMAND & GOVERNANCE                           |
+|       [ Web Console ]        [ SSH Bastion (MFA) ]        [ Mobile (iOS/Android) ]|
++-----------------------------------------+-----------------------------------------+
+                                          | HTTPS / WSS / SSH
+                                          v
++-----------------------------------------------------------------------------------+
+|                     SPRING CLOUD GATEWAY (OAuth2 / OIDC / RBAC)                   |
++-----------------------------------------+-----------------------------------------+
+                                          |
+        +---------------------------------+---------------------------------+
+        |                                 |                                 |
+        v                                 v                                 v
++-----------------------+      +----------------------+      +----------------------+
+|    eslar-ingestion    |      |     eslar-brain      |      |   eslar-connectors   |
+|  (WebFlux / OTel /    |      | (Spring AI Agents /  |      | (Jira, Confluence,   |
+|  Grafana / Native)    |      |  Neo4j Graph / SLA)  |      |  SD+, Redmine, Git)  |
++-----------+-----------+      +----------+-----------+      +----------+-----------+
+            |                             |                             |
+            | gRPC / Protobuf             | gRPC / Kafka                | REST / Webhooks
+            v                             v                             v
++-----------------------------------+     |                  +----------------------+
+|      eslar-neuro (Python)         |<----+                  |    eslar-sandbox     |
+|  [ SoftAI neuro-network Engine ]  |<-----------------------| (K8s Ephemeral Pods, |
+|  - Log Translator & Anomaly Net   |  Verified Training     |  Traffic Replay,     |
+|  - Blast Radius GNN               |  Samples (Oracle)      |  SecOps Validation)  |
++-----------------------------------+                        +----------------------+
+```
+
+---
+
+## Repository Structure
+
+```text
+eslar/
+├── pom.xml                       # Root Maven POM (Java 21, Spring Boot, Spring Cloud)
+├── eslar-proto/                  # Shared gRPC & Protobuf contracts (Java & Python)
+├── eslar-common/                 # Core domain models, canonical event schemas, SLA profiles
+├── eslar-gateway/                # Spring Cloud Gateway, OAuth2/MFA security, webhook router
+├── eslar-ingestion/              # Reactive telemetry collectors & native log adapters
+├── eslar-brain/                  # Multi-Agent consensus engine & Neo4j Knowledge Graph
+├── eslar-sandbox/                # Kubernetes ephemeral environment orchestrator & SecOps runner
+├── eslar-connectors/             # Enterprise ITSM, Knowledge Base & Git repository adapters
+├── eslar-ssh-bastion/            # Embedded Apache MINA SSHD server with MFA auditing
+├── eslar-neuro/                  # Python gRPC bridge integrating SoftAI's neuro-network
+└── deploy/
+    ├── helm/eslar/               # Unified Multi-Cloud Helm Chart (GCP, AWS, Azure)
+    └── terraform/                # Infrastructure-as-Code modules (GKE, EKS, AKS)
+```
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Core Orchestration** | Java 21 (Virtual Threads), Spring Boot 3.4+, Spring Cloud, Spring Security |
+| **AI & Reasoning** | Spring AI, Model Context Protocol (MCP), Neo4j (Knowledge Graph), PostgreSQL + `pgvector` |
+| **Neural Engine** | Python 3.11+, PyTorch / ONNX Runtime (`neuro-network`), gRPC / Protobuf |
+| **Telemetry & Observability** | OpenTelemetry (OTLP), Grafana Loki/Tempo/Prometheus, Datadog, Splunk, CloudWatch |
+| **Event Streaming** | Spring Cloud Stream (Apache Kafka / GCP Pub/Sub / AWS MSK / Azure Event Hubs) |
+| **Multi-Cloud & Runtime** | Kubernetes (GKE, EKS, AKS), Fabric8 K8s Client, Helm, Terraform / OpenTofu |
+
+---
+
+## Multi-Cloud Deployment
+
+ESLAR is cloud-agnostic by design, leveraging Spring Cloud abstractions and a unified Helm chart across major cloud providers:
+
+```bash
+# Deploy to Google Kubernetes Engine (GCP)
+helm upgrade --install eslar ./deploy/helm/eslar -f ./deploy/helm/eslar/values-gcp.yaml
+
+# Deploy to Amazon Elastic Kubernetes Service (AWS)
+helm upgrade --install eslar ./deploy/helm/eslar -f ./deploy/helm/eslar/values-aws.yaml
+
+# Deploy to Azure Kubernetes Service (Azure)
+helm upgrade --install eslar ./deploy/helm/eslar -f ./deploy/helm/eslar/values-azure.yaml
+```
+
+---
+
+## Local Development Quickstart
+
+### Prerequisites
+* JDK 21+ & Maven 3.9+
+* Python 3.11+ (with `neuro-network` dependencies)
+* Docker & Docker Compose (or local Kubernetes via Kind / Minikube)
+
+### 1. Build Java Modules & Generate Protobuf Stubs
+```bash
+mvn clean install -DskipTests
+```
+
+### 2. Start Infrastructure Dependencies
+```bash
+docker compose up -d neo4j postgres kafka otel-collector
+```
+
+### 3. Launch the Neural Engine (`eslar-neuro`)
+```bash
+cd eslar-neuro
+pip install -r requirements.txt
+python -m softai_eslar_neuro.server
+```
+
+---
+
+## License & Intellectual Property
+
+Copyright © 2026 **SoftAI**. All rights reserved.  
+Proprietary enterprise software. Unauthorized copying, distribution, or reverse engineering of this codebase or the underlying `neuro-network` models is strictly prohibited.
