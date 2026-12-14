@@ -12,6 +12,12 @@
 
 ---
 
+## Repository status
+
+On `master` and `main` this repository contains **this document only** (measured 2026-12-14). The module tree in [Repository Structure](#repository-structure) is the target layout. Those directories, the Maven modules, the Helm chart, and `eslar-neuro` are not in the tree yet.
+
+---
+
 ## Executive Summary
 
 **SoftAI ESLAR** is an enterprise-grade, neuro-symbolic AIOps platform engineered to shift software maintenance from reactive incident alerting to **real-time behavioral code intelligence and autonomous patch synthesis**.
