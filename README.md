@@ -158,7 +158,8 @@ python -m softai_eslar_neuro.server
 
 ---
 
-## License & Intellectual Property
+## License
 
-Copyright © 2026 **SoftAI**. All rights reserved.  
-Proprietary enterprise software. Unauthorized copying, distribution, or reverse engineering of this codebase or the underlying `neuro-network` models is strictly prohibited.
+Copyright © 2026 **SoftAI**. All rights reserved.
+
+See [LICENSE](LICENSE). Testing and personal use are free. Commercial production requires a paid license.
