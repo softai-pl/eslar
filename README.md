@@ -14,7 +14,7 @@
 
 ## Repository status
 
-This tree contains the Maven reactor (`eslar-common`, `eslar-ingestion`), the Protobuf schema in `eslar-proto` (the build does not invoke `protoc`), and `eslar-neuro` (a local scorer; the gRPC bridge is not linked and the server does not listen). `eslar-brain`, `eslar-sandbox`, `eslar-connectors`, `eslar-gateway`, `eslar-ssh-bastion`, Helm, Terraform, and Docker Compose are not in the tree yet.
+This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` (the build does not invoke `protoc`), and `eslar-neuro` (a local scorer; the gRPC bridge is not linked and the server does not listen). Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Vendor SDKs and the OIDC provider are not linked. Docker Compose is not in the tree. No gateway, bastion, or cluster is listening.
 
 ---
 

@@ -1,0 +1,5 @@
+apiVersion: v2
+name: eslar
+description: Chart skeleton. Helm is not invoked by the build.
+version: 0.1.0
+appVersion: "0.1.0"
