@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [develop, main, master]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Verify Java modules
+        run: mvn -B verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test the neuro bridge
+        run: PYTHONPATH=eslar-neuro python -m unittest discover -s eslar-neuro/tests
+      - name: Neuro server does not bind a port
+        run: PYTHONPATH=eslar-neuro python -m softai_eslar_neuro.server

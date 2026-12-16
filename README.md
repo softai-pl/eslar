@@ -14,7 +14,7 @@
 
 ## Repository status
 
-On `master` and `main` this repository contains **this document only** (measured 2026-12-14). The module tree in [Repository Structure](#repository-structure) is the target layout. Those directories, the Maven modules, the Helm chart, and `eslar-neuro` are not in the tree yet.
+This tree contains the Maven reactor (`eslar-common`, `eslar-ingestion`), the Protobuf schema in `eslar-proto` (the build does not invoke `protoc`), and `eslar-neuro` (a local scorer; the gRPC bridge is not linked and the server does not listen). `eslar-brain`, `eslar-sandbox`, `eslar-connectors`, `eslar-gateway`, `eslar-ssh-bastion`, Helm, Terraform, and Docker Compose are not in the tree yet.
 
 ---
 

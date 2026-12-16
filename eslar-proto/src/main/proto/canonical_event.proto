@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package pl.softai.eslar;
+
+// Contract only. The build does not invoke protoc.
+message CanonicalEvent {
+  string source = 1;
+  bytes body = 2;
+}
