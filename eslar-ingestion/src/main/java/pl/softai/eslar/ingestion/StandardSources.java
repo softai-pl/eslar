@@ -1,8 +1,12 @@
 package pl.softai.eslar.ingestion;
 
+import pl.softai.eslar.common.VendorSignature;
+
 final class OtlpSource extends ConformingSource {
   OtlpSource() {
-    super("otlp");
+    super("otlp", new VendorSignature(
+        "OTLP/JSON resourceLogs logRecords body.stringValue https://opentelemetry.io/docs/specs/otlp/",
+        "io.opentelemetry.proto:opentelemetry-proto"));
   }
 
   @Override
@@ -14,7 +18,8 @@ final class OtlpSource extends ConformingSource {
 
 final class LokiSource extends ConformingSource {
   LokiSource() {
-    super("loki");
+    super("loki", VendorSignature.http(
+        "GET /loki/api/v1/query_range https://grafana.com/docs/loki/latest/reference/loki-http-api/"));
   }
 
   @Override
@@ -25,7 +30,8 @@ final class LokiSource extends ConformingSource {
 
 final class TempoSource extends ConformingSource {
   TempoSource() {
-    super("tempo");
+    super("tempo", VendorSignature.http(
+        "OTLP/JSON resourceSpans spans name https://grafana.com/docs/tempo/latest/api_docs/"));
   }
 
   @Override
@@ -36,7 +42,8 @@ final class TempoSource extends ConformingSource {
 
 final class PrometheusSource extends ConformingSource {
   PrometheusSource() {
-    super("prometheus");
+    super("prometheus", VendorSignature.http(
+        "GET /api/v1/query https://prometheus.io/docs/prometheus/latest/querying/api/"));
   }
 
   @Override
@@ -47,7 +54,9 @@ final class PrometheusSource extends ConformingSource {
 
 final class DatadogSource extends ConformingSource {
   DatadogSource() {
-    super("datadog");
+    super("datadog", new VendorSignature(
+        "logs search data attributes.message https://docs.datadoghq.com/api/latest/logs/",
+        "com.datadoghq:datadog-api-client"));
   }
 
   @Override
@@ -58,7 +67,8 @@ final class DatadogSource extends ConformingSource {
 
 final class DynatraceSource extends ConformingSource {
   DynatraceSource() {
-    super("dynatrace");
+    super("dynatrace", VendorSignature.http(
+        "Grail DQL result.records content https://docs.dynatrace.com/docs/dynatrace-api/environment-api/log-monitoring-v2/post-ingest-logs"));
   }
 
   @Override
@@ -69,7 +79,9 @@ final class DynatraceSource extends ConformingSource {
 
 final class SplunkSource extends ConformingSource {
   SplunkSource() {
-    super("splunk");
+    super("splunk", new VendorSignature(
+        "GET /services/search/jobs results _raw",
+        "com.splunk.logging:splunk-library-javalogging (HEC send); search has no official Java SDK"));
   }
 
   @Override
@@ -80,7 +92,9 @@ final class SplunkSource extends ConformingSource {
 
 final class ElasticsearchSource extends ConformingSource {
   ElasticsearchSource() {
-    super("elasticsearch");
+    super("elasticsearch", new VendorSignature(
+        "search hits.hits _source.message https://www.elastic.co/docs/reference/elasticsearch/clients/java/setup/installation",
+        "co.elastic.clients:elasticsearch-java"));
   }
 
   @Override
@@ -91,7 +105,9 @@ final class ElasticsearchSource extends ConformingSource {
 
 final class OpenSearchSource extends ConformingSource {
   OpenSearchSource() {
-    super("opensearch");
+    super("opensearch", new VendorSignature(
+        "search hits.hits _source.message https://docs.opensearch.org/latest/clients/java/",
+        "org.opensearch.client:opensearch-java"));
   }
 
   @Override
@@ -102,7 +118,9 @@ final class OpenSearchSource extends ConformingSource {
 
 final class SentrySource extends ConformingSource {
   SentrySource() {
-    super("sentry");
+    super("sentry", new VendorSignature(
+        "GET /api/0/organizations/{org}/issues/ shortId https://docs.sentry.io/api/events/list-an-organizations-issues/",
+        "io.sentry:sentry (send); read is the HTTP API"));
   }
 
   @Override
@@ -113,7 +131,9 @@ final class SentrySource extends ConformingSource {
 
 final class CloudWatchSource extends ConformingSource {
   CloudWatchSource() {
-    super("cloudwatch");
+    super("cloudwatch", new VendorSignature(
+        "FilterLogEvents events message https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/java_cloudwatch-logs_code_examples.html",
+        "software.amazon.awssdk:cloudwatchlogs"));
   }
 
   @Override
@@ -124,7 +144,9 @@ final class CloudWatchSource extends ConformingSource {
 
 final class GcpLoggingSource extends ConformingSource {
   GcpLoggingSource() {
-    super("gcp-logging");
+    super("gcp-logging", new VendorSignature(
+        "entries.list textPayload https://cloud.google.com/logging/docs/reference/libraries",
+        "com.google.cloud:google-cloud-logging"));
   }
 
   @Override
@@ -135,7 +157,9 @@ final class GcpLoggingSource extends ConformingSource {
 
 final class AzureMonitorSource extends ConformingSource {
   AzureMonitorSource() {
-    super("azure-monitor");
+    super("azure-monitor", new VendorSignature(
+        "LogsQueryClient tables rows https://learn.microsoft.com/en-us/java/api/com.azure.monitor.query.logsqueryclient",
+        "com.azure:azure-monitor-query"));
   }
 
   @Override
@@ -146,7 +170,8 @@ final class AzureMonitorSource extends ConformingSource {
 
 final class SyslogSource extends ConformingSource {
   SyslogSource() {
-    super("syslog");
+    super("syslog", VendorSignature.http(
+        "RFC 5424 MSG https://www.rfc-editor.org/rfc/rfc5424.html"));
   }
 
   @Override
@@ -157,7 +182,8 @@ final class SyslogSource extends ConformingSource {
 
 final class JournaldSource extends ConformingSource {
   JournaldSource() {
-    super("journald");
+    super("journald", VendorSignature.http(
+        "GET /entries MESSAGE https://www.freedesktop.org/software/systemd/man/latest/systemd-journal-gatewayd.service.html"));
   }
 
   @Override
@@ -168,7 +194,7 @@ final class JournaldSource extends ConformingSource {
 
 final class StdoutSource extends ConformingSource {
   StdoutSource() {
-    super("stdout");
+    super("stdout", VendorSignature.http("process byte stream"));
   }
 
   @Override
@@ -182,7 +208,8 @@ final class StdoutSource extends ConformingSource {
 
 final class GrafanaSource extends ConformingSource {
   GrafanaSource() {
-    super("grafana");
+    super("grafana", VendorSignature.http(
+        "GET /api/alertmanager/grafana/api/v2/alerts annotations.summary https://grafana.com/docs/grafana/latest/developer-resources/api-reference/http-api/"));
   }
 
   @Override

@@ -18,7 +18,7 @@ SoftAI, ESLAR, AIOps, log analysis, analiza logów, log analyzer, observability,
 
 ## Repository status
 
-This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` (the build does not invoke `protoc`), and `eslar-neuro` (a local scorer; the gRPC bridge is not linked and the server does not listen). Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker. The process does not call the vendor, and the vendor SDK is not on the classpath. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. The OIDC provider is not linked. No gateway, bastion, or cluster is listening.
+This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` (the build does not invoke `protoc`), and `eslar-neuro` (a local scorer; the gRPC bridge is not linked and the server does not listen). Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). The process does not call the vendor, and the vendor SDK is not on the classpath. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. The OIDC provider is not linked. No gateway, bastion, or cluster is listening.
 
 ---
 

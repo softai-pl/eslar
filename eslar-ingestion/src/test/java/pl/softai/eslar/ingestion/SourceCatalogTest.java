@@ -17,6 +17,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import pl.softai.eslar.common.CanonicalEvent;
+import pl.softai.eslar.common.VendorSignature;
 
 class SourceCatalogTest {
   @Test
@@ -78,6 +79,40 @@ class SourceCatalogTest {
     assertEquals(null, standard.create("sample-foreign"));
     String listed = Files.readString(Path.of("src/main/java/pl/softai/eslar/ingestion/SourceCatalog.java"));
     assertFalse(listed.contains("sample-foreign"));
+  }
+
+  @ParameterizedTest
+  @MethodSource("signedSystems")
+  void systemIsSignedWithItsApiAndSdk(String name, String apiStart, String sdk) {
+    SourceCatalog catalog = new SourceCatalog();
+    SourceCatalog.registerStandard(catalog);
+    VendorSignature signature = catalog.create(name).signature();
+    assertEquals(sdk, signature.sdk());
+    assertEquals(true, signature.api().startsWith(apiStart));
+  }
+
+  static Stream<Arguments> signedSystems() {
+    return Stream.of(
+        Arguments.of("otlp", "OTLP/JSON", "io.opentelemetry.proto:opentelemetry-proto"),
+        Arguments.of("loki", "GET /loki/api/v1/query_range", "no official Java SDK"),
+        Arguments.of("tempo", "OTLP/JSON resourceSpans", "no official Java SDK"),
+        Arguments.of("prometheus", "GET /api/v1/query", "no official Java SDK"),
+        Arguments.of("datadog", "logs search", "com.datadoghq:datadog-api-client"),
+        Arguments.of("dynatrace", "Grail DQL", "no official Java SDK"),
+        Arguments.of("splunk", "GET /services/search/jobs",
+            "com.splunk.logging:splunk-library-javalogging (HEC send); search has no official Java SDK"),
+        Arguments.of("elasticsearch", "search hits.hits", "co.elastic.clients:elasticsearch-java"),
+        Arguments.of("opensearch", "search hits.hits", "org.opensearch.client:opensearch-java"),
+        Arguments.of("elk", "search hits.hits", "co.elastic.clients:elasticsearch-java"),
+        Arguments.of("sentry", "GET /api/0/organizations/",
+            "io.sentry:sentry (send); read is the HTTP API"),
+        Arguments.of("cloudwatch", "FilterLogEvents", "software.amazon.awssdk:cloudwatchlogs"),
+        Arguments.of("gcp-logging", "entries.list", "com.google.cloud:google-cloud-logging"),
+        Arguments.of("azure-monitor", "LogsQueryClient", "com.azure:azure-monitor-query"),
+        Arguments.of("syslog", "RFC 5424", "no official Java SDK"),
+        Arguments.of("journald", "GET /entries", "no official Java SDK"),
+        Arguments.of("stdout", "process byte stream", "no official Java SDK"),
+        Arguments.of("grafana", "GET /api/alertmanager/grafana/api/v2/alerts", "no official Java SDK"));
   }
 
   static Stream<String> names() {

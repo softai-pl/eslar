@@ -1,6 +1,7 @@
 package pl.softai.eslar.ingestion;
 
 import pl.softai.eslar.common.CanonicalEvent;
+import pl.softai.eslar.common.VendorSignature;
 
 final class RelaySource implements TelemetrySource {
   private final String name;
@@ -14,6 +15,11 @@ final class RelaySource implements TelemetrySource {
   @Override
   public String name() {
     return name;
+  }
+
+  @Override
+  public VendorSignature signature() {
+    return delegate.signature();
   }
 
   @Override

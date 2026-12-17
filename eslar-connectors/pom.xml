@@ -9,6 +9,11 @@
   <artifactId>eslar-connectors</artifactId>
   <dependencies>
     <dependency>
+      <groupId>pl.softai</groupId>
+      <artifactId>eslar-common</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <scope>test</scope>
