@@ -3,6 +3,10 @@
 **Enterprise Systems Logs Analyzer & Remediator**  
 *Autonomous Runtime Intelligence and Self-Healing Platform for Distributed Enterprise Environments.*
 
+## Keywords
+
+SoftAI, ESLAR, AIOps, log analysis, analiza logów, log analyzer, observability, obserwowalność, OpenTelemetry, OTLP, telemetry, telemetria, Grafana, Loki, Tempo, Prometheus, Datadog, Dynatrace, Splunk, Elasticsearch, OpenSearch, ELK, Sentry, CloudWatch, Cloud Logging, Azure Monitor, syslog, journald, anomaly detection, wykrywanie anomalii, self-healing, automatyczna naprawa, MTTR, incident response, incydent, root cause, SRE, ITSM, Jira, ServiceNow, Confluence, Redmine, ManageEngine, GitHub, GitLab, Bitbucket, neuro-symbolic, Kubernetes, Java, gRPC, distributed tracing, śledzenie rozproszone, remediation, remediator.
+
 [![Java](https://img.shields.io/badge/Java-21%2B-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4%2B-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://spring.io/projects/spring-boot)
 [![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2024.0-6DB33F?style=flat-square&logo=spring&logoColor=white)](https://spring.io/projects/spring-cloud)
