@@ -34,7 +34,9 @@ public final class SourceCatalog {
     catalog.add(DatadogSource::new);
     catalog.add(DynatraceSource::new);
     catalog.add(SplunkSource::new);
-    catalog.add(ElkSource::new);
+    catalog.add(ElasticsearchSource::new);
+    catalog.add(OpenSearchSource::new);
+    catalog.add(() -> new RelaySource("elk", new ElasticsearchSource()));
     catalog.add(SentrySource::new);
     catalog.add(CloudWatchSource::new);
     catalog.add(GcpLoggingSource::new);
@@ -42,5 +44,6 @@ public final class SourceCatalog {
     catalog.add(SyslogSource::new);
     catalog.add(JournaldSource::new);
     catalog.add(StdoutSource::new);
+    catalog.add(GrafanaSource::new);
   }
 }

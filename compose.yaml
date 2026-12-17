@@ -1,0 +1,11 @@
+# Local infrastructure named by the quick start.
+# mvn verify does not start these services, and CI does not run this file.
+services:
+  neo4j:
+    image: neo4j:5
+  postgres:
+    image: postgres:16
+  kafka:
+    image: apache/kafka:3.9.1
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
