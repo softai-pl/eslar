@@ -24,6 +24,17 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <junit.version>5.11.4</junit.version>
+    <github.api.version>1.330</github.api.version>
+    <gitlab4j.version>6.3.0</gitlab4j.version>
+    <datadog.client.version>2.63.0</datadog.client.version>
+    <elasticsearch.client.version>9.6.0</elasticsearch.client.version>
+    <opensearch.client.version>3.11.0</opensearch.client.version>
+    <aws.sdk.version>2.61.4</aws.sdk.version>
+    <gcp.logging.version>3.47.0</gcp.logging.version>
+    <azure.monitor.version>1.5.9</azure.monitor.version>
+    <otel.proto.version>1.12.0-alpha</otel.proto.version>
+    <sentry.version>8.69.0</sentry.version>
+    <splunk.logging.version>1.11.12</splunk.logging.version>
   </properties>
 
   <dependencyManagement>
@@ -35,8 +46,71 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <dependency>
+        <groupId>org.kohsuke</groupId>
+        <artifactId>github-api</artifactId>
+        <version>${github.api.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.gitlab4j</groupId>
+        <artifactId>gitlab4j-api</artifactId>
+        <version>${gitlab4j.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.datadoghq</groupId>
+        <artifactId>datadog-api-client</artifactId>
+        <version>${datadog.client.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>co.elastic.clients</groupId>
+        <artifactId>elasticsearch-java</artifactId>
+        <version>${elasticsearch.client.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.opensearch.client</groupId>
+        <artifactId>opensearch-java</artifactId>
+        <version>${opensearch.client.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>software.amazon.awssdk</groupId>
+        <artifactId>cloudwatchlogs</artifactId>
+        <version>${aws.sdk.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.cloud</groupId>
+        <artifactId>google-cloud-logging</artifactId>
+        <version>${gcp.logging.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.azure</groupId>
+        <artifactId>azure-monitor-query</artifactId>
+        <version>${azure.monitor.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.opentelemetry.proto</groupId>
+        <artifactId>opentelemetry-proto</artifactId>
+        <version>${otel.proto.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.sentry</groupId>
+        <artifactId>sentry</artifactId>
+        <version>${sentry.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.splunk.logging</groupId>
+        <artifactId>splunk-library-javalogging</artifactId>
+        <version>${splunk.logging.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <repositories>
+    <repository>
+      <id>splunk-artifactory</id>
+      <name>Splunk Releases</name>
+      <url>https://splunk.jfrog.io/splunk/ext-releases-local</url>
+    </repository>
+  </repositories>
 
   <build>
     <pluginManagement>
