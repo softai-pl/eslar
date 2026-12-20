@@ -159,7 +159,8 @@ docker compose up -d neo4j postgres kafka otel-collector
 ```bash
 cd eslar-neuro
 pip install -r requirements.txt
-PYTHONPATH=. python -m softai_eslar_neuro.train --samples fixtures/recorded_documents.jsonl --out var/eslar.weights
+PYTHONPATH=. python -m softai_eslar_neuro.harvest_local --out var/local_node.jsonl --minutes 30
+PYTHONPATH=. python -m softai_eslar_neuro.train --samples var/local_node.jsonl --out var/eslar.weights
 PYTHONPATH=. python -m softai_eslar_neuro.server --listen 127.0.0.1:50051 --weights var/eslar.weights
 ```
 

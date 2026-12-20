@@ -11,7 +11,10 @@ class ConsensusTest {
   void collectsANoteFromEachRole() {
     AgentCatalog catalog = new AgentCatalog();
     AgentCatalog.registerStandard(catalog);
-    List<String> notes = new Consensus().review(catalog.all(), new CanonicalEvent("loopback", new byte[] {1}));
-    assertEquals(List.of("architect: loopback", "developer: loopback", "secops: loopback", "reviewer: loopback"), notes);
+    List<String> notes = new Consensus(new LengthScorer())
+        .review(catalog.all(), new CanonicalEvent("loopback", new byte[] {1}));
+    assertEquals(
+        List.of("score: 1.0", "architect: loopback", "developer: loopback", "secops: loopback", "reviewer: loopback"),
+        notes);
   }
 }
