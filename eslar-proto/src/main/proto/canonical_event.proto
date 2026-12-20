@@ -2,8 +2,22 @@ syntax = "proto3";
 
 package pl.softai.eslar;
 
-// Contract only. The build does not invoke protoc.
+option java_multiple_files = true;
+option java_package = "pl.softai.eslar.proto";
+
 message CanonicalEvent {
   string source = 1;
   bytes body = 2;
+}
+
+message ScoreRequest {
+  bytes payload = 1;
+}
+
+message ScoreReply {
+  float score = 1;
+}
+
+service NeuroScore {
+  rpc Score(ScoreRequest) returns (ScoreReply);
 }

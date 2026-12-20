@@ -11,6 +11,7 @@
   <name>eslar</name>
 
   <modules>
+    <module>eslar-proto</module>
     <module>eslar-common</module>
     <module>eslar-ingestion</module>
     <module>eslar-brain</module>
@@ -35,6 +36,7 @@
     <otel.proto.version>1.12.0-alpha</otel.proto.version>
     <sentry.version>8.69.0</sentry.version>
     <splunk.logging.version>1.11.12</splunk.logging.version>
+    <grpc.version>1.68.1</grpc.version>
   </properties>
 
   <dependencyManagement>
@@ -100,6 +102,26 @@
         <groupId>com.splunk.logging</groupId>
         <artifactId>splunk-library-javalogging</artifactId>
         <version>${splunk.logging.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.grpc</groupId>
+        <artifactId>grpc-protobuf</artifactId>
+        <version>${grpc.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.grpc</groupId>
+        <artifactId>grpc-stub</artifactId>
+        <version>${grpc.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.grpc</groupId>
+        <artifactId>grpc-netty-shaded</artifactId>
+        <version>${grpc.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.tomcat</groupId>
+        <artifactId>annotations-api</artifactId>
+        <version>6.0.53</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

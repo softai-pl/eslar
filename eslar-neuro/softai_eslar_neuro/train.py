@@ -1,4 +1,4 @@
-"""Train the ESLAR anomaly head on labeled payload samples."""
+"""Train the ESLAR anomaly head on recorded canonical payloads."""
 
 from __future__ import annotations
 
@@ -7,9 +7,12 @@ from pathlib import Path
 
 from softai_eslar_neuro.engine import NeuroEngine
 from softai_eslar_neuro.features import FEATURE_DIM, PayloadEncoder
+from softai_eslar_neuro.recorded import harvest
 
 
 def read_samples(path: Path) -> list[tuple[bytes, float]]:
+    if path.suffix == ".jsonl":
+        return harvest(path)
     rows: list[tuple[bytes, float]] = []
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -25,7 +28,7 @@ def read_samples(path: Path) -> list[tuple[bytes, float]]:
 def train(samples: list[tuple[bytes, float]], epochs: int, out: Path) -> NeuroEngine:
     encoder = PayloadEncoder()
     engine = NeuroEngine()
-    engine.create([FEATURE_DIM, 8, 1], seed=7)
+    engine.create_relu([FEATURE_DIM, 8, 1], seed=7)
     for _ in range(epochs):
         for payload, label in samples:
             engine.train_bce(encoder.encode(payload), label, learning_rate=0.25)

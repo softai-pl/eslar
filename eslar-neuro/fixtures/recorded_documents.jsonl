@@ -1,0 +1,30 @@
+{"source":"otlp","label":1,"document":"{\"resourceLogs\":[{\"scopeLogs\":[{\"logRecords\":[{\"body\":{\"stringValue\":\"disk full\"}}]}]}]}"}
+{"source":"loki","label":1,"document":"{\"data\":{\"result\":[{\"values\":[[\"1700000000000000000\",\"disk full\"]]}]}}"}
+{"source":"tempo","label":0,"document":"{\"resourceSpans\":[{\"scopeSpans\":[{\"spans\":[{\"name\":\"checkout\"}]}]}]}"}
+{"source":"prometheus","label":0,"document":"{\"status\":\"success\",\"data\":{\"result\":[{\"value\":[1700000000,\"1\"]}]}}"}
+{"source":"datadog","label":1,"document":"{\"data\":[{\"attributes\":{\"message\":\"disk full\"}}]}"}
+{"source":"dynatrace","label":1,"document":"{\"result\":{\"records\":[{\"content\":\"disk full\"}]}}"}
+{"source":"splunk","label":1,"document":"{\"results\":[{\"_raw\":\"disk full\"}]}"}
+{"source":"elasticsearch","label":1,"document":"{\"hits\":{\"hits\":[{\"_source\":{\"message\":\"disk full\"}}]}}"}
+{"source":"opensearch","label":1,"document":"{\"hits\":{\"hits\":[{\"_source\":{\"message\":\"disk full\"}}]}}"}
+{"source":"elk","label":1,"document":"{\"hits\":{\"hits\":[{\"_source\":{\"message\":\"disk full\"}}]}}"}
+{"source":"sentry","label":0,"document":"[{\"shortId\":\"ESLAR-1\"}]"}
+{"source":"cloudwatch","label":1,"document":"{\"events\":[{\"message\":\"disk full\"}]}"}
+{"source":"gcp-logging","label":1,"document":"{\"entries\":[{\"textPayload\":\"disk full\"}]}"}
+{"source":"azure-monitor","label":1,"document":"{\"tables\":[{\"rows\":[[\"disk full\"]]}]}"}
+{"source":"syslog","label":1,"document":"<165>1 2026-12-17T12:00:00.000Z host app 1 ID1 - disk full"}
+{"source":"journald","label":1,"document":"[{\"MESSAGE\":\"disk full\"}]"}
+{"source":"grafana","label":1,"document":"[{\"annotations\":{\"summary\":\"disk full\"}}]"}
+{"source":"stdout","label":1,"document":"disk full"}
+{"source":"loki","label":0,"document":"{\"data\":{\"result\":[{\"values\":[[\"1700000000000000001\",\"request completed in 12 ms\"]]}]}}"}
+{"source":"journald","label":0,"document":"[{\"MESSAGE\":\"cache warm\"}]"}
+{"source":"syslog","label":0,"document":"<165>1 2026-12-17T12:00:01.000Z host app 1 ID1 - disk ok heartbeat"}
+{"source":"cloudwatch","label":0,"document":"{\"events\":[{\"message\":\"request completed in 12 ms\"}]}"}
+{"source":"stdout","label":0,"document":"cache warm"}
+{"source":"datadog","label":0,"document":"{\"data\":[{\"attributes\":{\"message\":\"request completed in 12 ms\"}}]}"}
+{"source":"elasticsearch","label":0,"document":"{\"hits\":{\"hits\":[{\"_source\":{\"message\":\"cache warm\"}}]}}"}
+{"source":"grafana","label":0,"document":"[{\"annotations\":{\"summary\":\"node ready\"}}]"}
+{"source":"otlp","label":0,"document":"{\"resourceLogs\":[{\"scopeLogs\":[{\"logRecords\":[{\"body\":{\"stringValue\":\"request completed in 12 ms\"}}]}]}]}"}
+{"source":"splunk","label":0,"document":"{\"results\":[{\"_raw\":\"cache warm\"}]}"}
+{"source":"gcp-logging","label":0,"document":"{\"entries\":[{\"textPayload\":\"disk ok heartbeat\"}]}"}
+{"source":"azure-monitor","label":0,"document":"{\"tables\":[{\"rows\":[[\"request completed in 12 ms\"]]}]}"}

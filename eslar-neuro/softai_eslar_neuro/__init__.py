@@ -1,1 +1,1 @@
-"""Local stand-in for the neuro-network bridge."""
+"""ESLAR adapter for the domain-free neuro-network engine."""

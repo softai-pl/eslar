@@ -20,7 +20,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Build neuro-network
+        run: |
+          git clone --branch develop https://github.com/przduchu/neuro-network.git /tmp/neuro-network
+          cmake -S /tmp/neuro-network -B /tmp/neuro-network/build
+          cmake --build /tmp/neuro-network/build
+          echo "NEURO_NETWORK_LIB=/tmp/neuro-network/build/libpl_softai_neuro.so" >> "$GITHUB_ENV"
       - name: Test the neuro bridge
-        run: PYTHONPATH=eslar-neuro python -m unittest discover -s eslar-neuro/tests
-      - name: Neuro server does not bind a port
-        run: PYTHONPATH=eslar-neuro python -m softai_eslar_neuro.server
+        run: |
+          python -m pip install -r eslar-neuro/requirements.txt
+          PYTHONPATH=eslar-neuro python -m unittest discover -s eslar-neuro/tests
+      - name: Neuro server scores over gRPC
+        run: |
+          PYTHONPATH=eslar-neuro python -m softai_eslar_neuro.server --listen 127.0.0.1:50051 &
+          PYTHONPATH=eslar-neuro python - <<'PY'
+          import time
+          import grpc
+          from softai_eslar_neuro import canonical_event_pb2, canonical_event_pb2_grpc
+          channel = None
+          for _ in range(40):
+              try:
+                  channel = grpc.insecure_channel("127.0.0.1:50051")
+                  grpc.channel_ready_future(channel).result(timeout=1)
+                  break
+              except Exception:
+                  time.sleep(0.25)
+          stub = canonical_event_pb2_grpc.NeuroScoreStub(channel)
+          calm = stub.Score(canonical_event_pb2.ScoreRequest(payload=b"request completed in 12 ms")).score
+          bad = stub.Score(canonical_event_pb2.ScoreRequest(payload=b"disk full")).score
+          assert bad > calm, (bad, calm)
+          channel.close()
+          PY

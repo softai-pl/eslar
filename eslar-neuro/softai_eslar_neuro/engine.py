@@ -46,6 +46,12 @@ class NeuroEngine:
             ctypes.c_uint,
         ]
         lib.pl_softai_neuro_engine_create.restype = ctypes.c_void_p
+        lib.pl_softai_neuro_engine_create_relu.argtypes = [
+            ctypes.POINTER(ctypes.c_size_t),
+            ctypes.c_size_t,
+            ctypes.c_uint,
+        ]
+        lib.pl_softai_neuro_engine_create_relu.restype = ctypes.c_void_p
         lib.pl_softai_neuro_engine_load.argtypes = [ctypes.c_char_p]
         lib.pl_softai_neuro_engine_load.restype = ctypes.c_void_p
         lib.pl_softai_neuro_engine_destroy.argtypes = [ctypes.c_void_p]
@@ -79,6 +85,14 @@ class NeuroEngine:
         handle = self._lib.pl_softai_neuro_engine_create(buf, len(sizes), seed)
         if not handle:
             raise EngineError("engine_create failed")
+        self._handle = handle
+
+    def create_relu(self, sizes: list[int], seed: int = 1) -> None:
+        self.close()
+        buf = (ctypes.c_size_t * len(sizes))(*sizes)
+        handle = self._lib.pl_softai_neuro_engine_create_relu(buf, len(sizes), seed)
+        if not handle:
+            raise EngineError("engine_create_relu failed")
         self._handle = handle
 
     def load(self, path: str | Path) -> None:

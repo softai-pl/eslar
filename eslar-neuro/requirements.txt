@@ -1,1 +1,2 @@
-# grpcio and torch are not linked in this skeleton.
+grpcio>=1.60
+protobuf>=4.25

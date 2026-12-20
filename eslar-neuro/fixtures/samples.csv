@@ -1,7 +1,0 @@
-# label	payload. Fixture labels for the training loop, not a production rule.
-0	disk ok heartbeat
-0	request completed in 12 ms
-0	cache warm
-1	ERROR disk full
-1	FATAL panic in worker
-1	exception timeout failed
