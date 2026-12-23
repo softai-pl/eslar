@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -50,14 +51,14 @@ class LocalLabel:
 
 
 class FaultLabel(LocalLabel):
+    _fault = re.compile(r"\b(error|failed|fail|fault|panic|exception|denied|deny)\b")
+    _zero_error = re.compile(r"\b(?:so_)?error:\s*0\b")
+
     def of(self, kind: str, message: str) -> int:
-        lowered = message.lower()
         if kind in {"E", "F"}:
             return 1
-        for token in (" error", " fail", " fault", " panic", " exception"):
-            if token in f" {lowered}":
-                return 1
-        return 0
+        lowered = self._zero_error.sub(" ", message.lower())
+        return 1 if self._fault.search(lowered) else 0
 
 
 def harvest(source: LocalLogSource, limit: int) -> list[dict]:
@@ -80,7 +81,7 @@ def harvest(source: LocalLogSource, limit: int) -> list[dict]:
         if label == 0 and calm >= limit:
             continue
         seen.add(message)
-        rows.append({"source": "stdout", "label": label, "document": message})
+        rows.append({"source": "stdout", "label": label, "document": f"{kind} {message}"})
         if label == 1:
             fault += 1
         else:

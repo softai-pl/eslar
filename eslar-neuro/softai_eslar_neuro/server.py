@@ -32,7 +32,7 @@ def ensure_weights(weights: Path, samples: Path) -> Path:
     if weights.is_file():
         return weights
     weights.parent.mkdir(parents=True, exist_ok=True)
-    engine = train(read_samples(samples), epochs=80, out=weights)
+    engine = train(read_samples(samples), epochs=200, out=weights)
     engine.close()
     return weights
 

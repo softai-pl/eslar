@@ -18,11 +18,35 @@ class HarvestLocalTest(unittest.TestCase):
             )
             rows = harvest(FileLog(source), limit=10)
             bodies = {row["document"] for row in rows}
-            self.assertIn("cache warm and ready", bodies)
-            self.assertIn("disk full on volume", bodies)
+            self.assertIn("Df cache warm and ready", bodies)
+            self.assertIn("E disk full on volume", bodies)
             labels = {row["document"]: row["label"] for row in rows}
-            self.assertEqual(0, labels["cache warm and ready"])
-            self.assertEqual(1, labels["disk full on volume"])
+            self.assertEqual(0, labels["Df cache warm and ready"])
+            self.assertEqual(1, labels["E disk full on volume"])
+            recorded = Path(tmp) / "local.jsonl"
+            recorded.write_text(
+                "\n".join(
+                    '{"source":"stdout","label":%d,"document":"%s"}' % (row["label"], row["document"])
+                    for row in rows
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            samples = harvest_recorded(recorded)
+            self.assertEqual(len(rows), len(samples))
+
+    def test_zero_error_counter_is_not_a_fault(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "node.log"
+            source.write_text(
+                "2026-12-20 21:00:00.000 Df kernel[1:2] so_error: 0 svc/tc: 0 flow: 0x1\n"
+                "2026-12-20 21:00:01.000 Df kernel[1:2] returned with error permission denied\n",
+                encoding="utf-8",
+            )
+            rows = harvest(FileLog(source), limit=10)
+            labels = {row["document"]: row["label"] for row in rows}
+            self.assertEqual(0, labels["Df so_error: 0 svc/tc: 0 flow: 0x1"])
+            self.assertEqual(1, labels["Df returned with error permission denied"])
             recorded = Path(tmp) / "local.jsonl"
             recorded.write_text(
                 "\n".join(
