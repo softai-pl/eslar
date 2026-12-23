@@ -18,7 +18,7 @@ SoftAI, ESLAR, AIOps, log analysis, analiza logów, log analyzer, observability,
 
 ## Repository status
 
-This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. The OIDC provider is not linked. No gateway, bastion, or cluster is listening.
+This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. The event can be a file, a live `stdout` URL, or the last usable line of a compact local log. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. The OIDC provider is not linked. No gateway, bastion, or cluster is listening.
 
 ---
 
@@ -167,7 +167,8 @@ PYTHONPATH=. python -m softai_eslar_neuro.server --listen 127.0.0.1:50051 --weig
 ### 4. Review one event through Consensus
 ```bash
 mvn -q install -DskipTests
-mvn -pl eslar-brain exec:java -Dexec.args="--neuro 127.0.0.1:50051 --neuro-root eslar-neuro --weights eslar-neuro/var/eslar.weights --file eslar-neuro/var/event.log"
+/usr/bin/log show --last 2m --style compact > eslar-neuro/var/node.compact.log
+mvn -pl eslar-brain exec:java -Dexec.args="--neuro 127.0.0.1:50051 --neuro-root eslar-neuro --weights eslar-neuro/var/eslar.weights --log eslar-neuro/var/node.compact.log"
 ```
 
 ---

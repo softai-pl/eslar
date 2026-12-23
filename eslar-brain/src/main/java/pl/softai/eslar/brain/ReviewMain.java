@@ -4,7 +4,6 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import pl.softai.eslar.common.LinkTarget;
 
 /** Operator entry: start or attach eslar-neuro, then print Consensus notes. */
 public final class ReviewMain {
@@ -13,23 +12,13 @@ public final class ReviewMain {
   public static void main(String[] args) {
     Map<String, String> flags = parse(args);
     String neuro = required(flags, "neuro");
-    EventSource events = events(flags);
+    EventSource events = EventSources.open(flags);
     try (NeuroSession session = session(flags, neuro)) {
       List<String> notes = new ReviewRun().execute(events, session);
       for (String note : notes) {
         System.out.println(note);
       }
     }
-  }
-
-  static EventSource events(Map<String, String> flags) {
-    String file = flags.get("file");
-    if (file != null && !file.isBlank()) {
-      return new FileEventSource(Path.of(file));
-    }
-    String source = required(flags, "source");
-    String url = required(flags, "url");
-    return new LiveEventSource(source, LinkTarget.http(url, flags.getOrDefault("token", "")), flags.getOrDefault("key", ""));
   }
 
   static NeuroSession session(Map<String, String> flags, String neuro) {
