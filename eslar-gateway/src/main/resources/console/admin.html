@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESLAR — administracja</title>
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="brand">SoftAI ESLAR</p>
+      <h1>Administracja</h1>
+      <p class="lead">Katalogi, OIDC i to, czego ten proces jeszcze nie uruchamia.</p>
+    </div>
+    <nav>
+      <a href="/">Recenzja</a>
+      <a href="/admin">Administracja</a>
+      <a href="/logout" id="logout-link" hidden>Wyloguj</a>
+    </nav>
+    <p class="who" id="who"></p>
+  </header>
+  <main class="admin">
+    <section class="board">
+      <p class="kicker">Stan</p>
+      <dl id="admin"></dl>
+      <p class="error" id="error" hidden></p>
+    </section>
+  </main>
+  <script src="/console.js"></script>
+</body>
+</html>

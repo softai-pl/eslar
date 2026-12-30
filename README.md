@@ -18,7 +18,7 @@ SoftAI, ESLAR, AIOps, log analysis, analiza logów, log analyzer, observability,
 
 ## Repository status
 
-This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. The event can be a file, a live `stdout` URL, or the last usable line of a compact local log. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. The OIDC provider is not linked. No gateway, bastion, or cluster is listening.
+This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. The event can be a file, a live `stdout` URL, or the last usable line of a compact local log. When `--itsm` and `--itsm-url` are set, it then pushes those notes through `LiveSync` and prints the adapter marker. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector; the build does not start them. `ConsoleMain` serves a loopback operator console when it is started. With `--okta-issuer` the console requires Okta login; Google, Microsoft, and Apple are social IdPs on that Okta app. `--okta-issuer loopback` starts a local issuer with the same authorize/token/userinfo paths. Without `--okta-issuer` the OIDC provider stays unlinked. No bastion or cluster is listening.
 
 ---
 
@@ -168,7 +168,21 @@ PYTHONPATH=. python -m softai_eslar_neuro.server --listen 127.0.0.1:50051 --weig
 ```bash
 mvn -q install -DskipTests
 /usr/bin/log show --last 2m --style compact > eslar-neuro/var/node.compact.log
-mvn -pl eslar-brain exec:java -Dexec.args="--neuro 127.0.0.1:50051 --neuro-root eslar-neuro --weights eslar-neuro/var/eslar.weights --log eslar-neuro/var/node.compact.log"
+mvn -pl eslar-brain exec:java -Dexec.args="--neuro 127.0.0.1:50051 --neuro-root eslar-neuro --weights var/eslar.weights --log eslar-neuro/var/node.compact.log"
+```
+
+The same review is available in the local console:
+
+```bash
+mvn -pl eslar-gateway exec:java -Dexec.args="--listen 127.0.0.1:8088 --neuro 127.0.0.1:50051 --neuro-root eslar-neuro --weights var/eslar.weights --log eslar-neuro/var/node.compact.log --okta-issuer loopback"
+```
+
+A real Okta tenant uses `--okta-issuer https://example.okta.com/oauth2/default --okta-client-id …` and optional `--okta-idp-google`, `--okta-idp-microsoft`, `--okta-idp-apple`.
+
+Without `--itsm-url` the command stops after the notes. With a tenant URL it also syncs:
+
+```bash
+mvn -pl eslar-brain exec:java -Dexec.args="--neuro 127.0.0.1:50051 --log eslar-neuro/var/node.compact.log --itsm jira --itsm-url https://jira.example --token TOKEN"
 ```
 
 ---

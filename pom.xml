@@ -14,9 +14,9 @@
     <module>eslar-proto</module>
     <module>eslar-common</module>
     <module>eslar-ingestion</module>
+    <module>eslar-connectors</module>
     <module>eslar-brain</module>
     <module>eslar-sandbox</module>
-    <module>eslar-connectors</module>
     <module>eslar-gateway</module>
     <module>eslar-ssh-bastion</module>
   </modules>

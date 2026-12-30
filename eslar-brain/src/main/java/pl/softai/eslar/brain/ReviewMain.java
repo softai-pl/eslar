@@ -11,17 +11,20 @@ public final class ReviewMain {
 
   public static void main(String[] args) {
     Map<String, String> flags = parse(args);
-    String neuro = required(flags, "neuro");
-    EventSource events = EventSources.open(flags);
-    try (NeuroSession session = session(flags, neuro)) {
-      List<String> notes = new ReviewRun().execute(events, session);
-      for (String note : notes) {
+    try (NeuroSession session = session(flags, required(flags, "neuro"))) {
+      for (String note : review(flags, session)) {
         System.out.println(note);
       }
     }
   }
 
-  static NeuroSession session(Map<String, String> flags, String neuro) {
+  public static List<String> review(Map<String, String> flags, NeuroSession session) {
+    EventSource events = EventSources.open(flags);
+    ReviewSink sink = ReviewSinks.open(flags);
+    return sink.publish(new ReviewRun().execute(events, session));
+  }
+
+  public static NeuroSession session(Map<String, String> flags, String neuro) {
     String root = flags.get("neuro-root");
     if (root == null || root.isBlank()) {
       return new AttachedNeuro(neuro);
@@ -31,7 +34,7 @@ public final class ReviewMain {
     return new SpawnedNeuro(python, Path.of(root), neuro, weights == null || weights.isBlank() ? null : Path.of(weights));
   }
 
-  private static Map<String, String> parse(String[] args) {
+  public static Map<String, String> parse(String[] args) {
     Map<String, String> flags = new LinkedHashMap<>();
     for (int i = 0; i < args.length; i++) {
       String token = args[i];
@@ -46,7 +49,7 @@ public final class ReviewMain {
     return flags;
   }
 
-  private static String required(Map<String, String> flags, String key) {
+  public static String required(Map<String, String> flags, String key) {
     String value = flags.get(key);
     if (value == null || value.isBlank()) {
       throw new IllegalArgumentException("missing --" + key);

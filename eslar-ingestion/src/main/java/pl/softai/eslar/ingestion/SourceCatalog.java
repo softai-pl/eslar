@@ -15,6 +15,14 @@ public final class SourceCatalog {
     factories.add(factory);
   }
 
+  public java.util.List<String> names() {
+    java.util.List<String> names = new java.util.ArrayList<>();
+    for (Factory factory : factories) {
+      names.add(factory.create().name());
+    }
+    return names;
+  }
+
   public TelemetrySource create(String name) {
     for (Factory factory : factories) {
       TelemetrySource source = factory.create();

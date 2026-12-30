@@ -9,9 +9,26 @@
   <artifactId>eslar-gateway</artifactId>
   <dependencies>
     <dependency>
+      <groupId>pl.softai</groupId>
+      <artifactId>eslar-brain</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>pl.softai.eslar.gateway.ConsoleMain</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

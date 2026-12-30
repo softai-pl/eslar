@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESLAR — logowanie</title>
+  <link rel="stylesheet" href="/console.css">
+</head>
+<body class="login-page">
+  <main class="login">
+    <p class="brand">SoftAI ESLAR</p>
+    <h1>Logowanie</h1>
+    <p class="lead" id="login-lead">Okta, z SSO Google, Microsoft albo Apple.</p>
+    <div class="stack" id="login-actions">
+      <a class="button" href="/login/start?idp=okta">Okta</a>
+      <a class="button secondary" href="/login/start?idp=google">Google</a>
+      <a class="button secondary" href="/login/start?idp=microsoft">Microsoft</a>
+      <a class="button secondary" href="/login/start?idp=apple">Apple</a>
+    </div>
+    <p class="error" id="login-error" hidden></p>
+  </main>
+  <script>
+    fetch("/api/session").then((response) => response.json()).then((session) => {
+      if (session.linked !== "true") {
+        document.getElementById("login-lead").textContent = "Dostawca OIDC nie jest podłączony. Uruchom konsolę z --okta-issuer.";
+        document.getElementById("login-actions").hidden = true;
+      }
+    });
+  </script>
+</body>
+</html>
