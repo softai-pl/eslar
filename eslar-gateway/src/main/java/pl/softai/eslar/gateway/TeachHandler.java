@@ -2,11 +2,8 @@ package pl.softai.eslar.gateway;
 
 import com.sun.net.httpserver.HttpExchange;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
-import pl.softai.eslar.learn.AlignMain;
-import pl.softai.eslar.learn.AlignmentReport;
+import pl.softai.eslar.learn.LearnLoop;
 
 /** Records an operator note, or a linked teacher reply, as a lesson for the alignment head. */
 final class TeachHandler implements ConsoleHandler {
@@ -29,10 +26,7 @@ final class TeachHandler implements ConsoleHandler {
     }
     try {
       Map<String, String> flags = AlignHandler.merged(defaults, ConsoleIo.form(ConsoleIo.read(exchange)));
-      AlignmentReport report = AlignMain.align(flags);
-      List<String> lines = new ArrayList<>(report.lines());
-      lines.addAll(AlignMain.teach(flags, report));
-      ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.jsonNotes(lines));
+      ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.jsonNotes(LearnLoop.teach(flags)));
     } catch (RuntimeException failed) {
       ConsoleIo.send(exchange, 400, "application/json; charset=utf-8", ConsoleIo.jsonError(failed.getMessage()));
     }

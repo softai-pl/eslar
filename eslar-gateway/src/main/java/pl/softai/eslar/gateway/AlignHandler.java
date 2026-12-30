@@ -4,9 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import pl.softai.eslar.learn.AlignMain;
-import pl.softai.eslar.learn.AlignPublisher;
-import pl.softai.eslar.learn.AlignmentReport;
+import pl.softai.eslar.learn.LearnLoop;
 
 /** Shows what the logs say against the documentation of one system. */
 final class AlignHandler implements ConsoleHandler {
@@ -29,8 +27,7 @@ final class AlignHandler implements ConsoleHandler {
     }
     try {
       Map<String, String> flags = merged(defaults, ConsoleIo.form(ConsoleIo.read(exchange)));
-      AlignmentReport report = AlignMain.align(flags);
-      ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.jsonNotes(AlignPublisher.publish(flags, report)));
+      ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.jsonNotes(LearnLoop.observe(flags)));
     } catch (RuntimeException failed) {
       ConsoleIo.send(exchange, 400, "application/json; charset=utf-8", ConsoleIo.jsonError(failed.getMessage()));
     }

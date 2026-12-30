@@ -43,6 +43,9 @@ final class AdminHandler implements ConsoleHandler {
     body.put("oidc", oidc.linked() ? "okta" : "unlinked");
     body.put("bastion", ListenProbe.report(flags.get("bastion-listen")));
     body.put("cluster", ClusterProbe.report());
+    body.put("log", flags.getOrDefault("log", ""));
+    body.put("neuro-root", flags.getOrDefault("neuro-root", ""));
+    body.put("align-weights", flags.getOrDefault("align-weights", ""));
     ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.json(body));
   }
 }

@@ -9,11 +9,12 @@ public final class AlignMain {
 
   public static void main(String[] args) {
     Map<String, String> flags = parse(args);
-    AlignmentReport report = align(flags);
-    for (String line : AlignPublisher.publish(flags, report)) {
-      System.out.println(line);
-    }
-    for (String line : teach(flags, report)) {
+    String note = flags.get("note");
+    String teacher = flags.get("teacher");
+    java.util.List<String> lines = (note != null && !note.isBlank()) || (teacher != null && !teacher.isBlank())
+        ? LearnLoop.teach(flags)
+        : LearnLoop.observe(flags);
+    for (String line : lines) {
       System.out.println(line);
     }
   }

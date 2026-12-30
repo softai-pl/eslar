@@ -62,6 +62,8 @@ class AlignConsoleTest {
           HttpResponse.BodyHandlers.ofString()).body();
       assertTrue(aligned.contains("silent-component ingester"), aligned);
       assertTrue(aligned.contains("undocumented-log compactor"), aligned);
+      assertTrue(aligned.contains("architect: ingester"), aligned);
+      assertTrue(aligned.contains("developer: compactor"), aligned);
       String taught = client.send(
           HttpRequest.newBuilder(URI.create(base + "/api/teach"))
               .header("Content-Type", "application/x-www-form-urlencoded")

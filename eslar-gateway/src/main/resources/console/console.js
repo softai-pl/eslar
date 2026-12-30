@@ -88,6 +88,12 @@ async function loadAdmin() {
     dd.textContent = value;
     admin.append(dt, dd);
   }
+  const log = document.getElementById("log");
+  const root = document.getElementById("neuro-root");
+  const weights = document.getElementById("align-weights");
+  if (log && !log.value && payload.log) log.value = payload.log;
+  if (root && !root.value && payload["neuro-root"]) root.value = payload["neuro-root"];
+  if (weights && !weights.value && payload["align-weights"]) weights.value = payload["align-weights"];
 }
 
 if (form) {

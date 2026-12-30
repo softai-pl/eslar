@@ -13,7 +13,7 @@ public final class AlignScorers {
     String docs = flags.get("docs");
     String log = flags.get("log");
     if (weights != null && !weights.isBlank() && root != null && !root.isBlank()
-        && docs != null && log != null) {
+        && docs != null && log != null && java.nio.file.Files.isRegularFile(Path.of(weights))) {
       return new NeuroAlignScorer(
           flags.getOrDefault("python", "python3"),
           Path.of(root),
