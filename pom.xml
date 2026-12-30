@@ -16,6 +16,7 @@
     <module>eslar-ingestion</module>
     <module>eslar-connectors</module>
     <module>eslar-brain</module>
+    <module>eslar-learn</module>
     <module>eslar-sandbox</module>
     <module>eslar-ssh-bastion</module>
     <module>eslar-gateway</module>

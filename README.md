@@ -18,7 +18,7 @@ SoftAI, ESLAR, AIOps, log analysis, analiza logów, log analyzer, observability,
 
 ## Repository status
 
-This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. The event can be a file, a live `stdout` URL, or the last usable line of a compact local log. When `--itsm` and `--itsm-url` are set, it then pushes those notes through `LiveSync` and prints the adapter marker. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector with loopback ports; `mvn verify` does not start them. `docker compose up` starts them when a Docker daemon is available. Terraform files are not applied and do not create a cloud cluster. `ConsoleMain` serves a loopback operator console and a loopback SSH bastion. With `--okta-issuer` the console requires Okta login; Google, Microsoft, and Apple are social IdPs on that Okta app. `--okta-issuer loopback` starts a local issuer with the same authorize/token/userinfo paths. Without `--okta-issuer` the OIDC provider stays unlinked. Administration reports the bastion listen address when that port answers, and which compose ports answer.
+This tree contains the Maven modules from the repository layout, the Protobuf schema in `eslar-proto` compiled by `protoc`, and `eslar-neuro` (a training adapter that calls `libpl_softai_neuro` when that library is built; the gRPC server listens and scores payloads with the trained head). `ReviewMain` starts or attaches that server, scores one event through `BrainRuntime`, and prints `Consensus` notes. The event can be a file, a live `stdout` URL, or the last usable line of a compact local log. When `--itsm` and `--itsm-url` are set, it then pushes those notes through `LiveSync` and prints the adapter marker. Helm values name a cloud profile. Terraform files are not applied and do not create a cluster. Each catalogued telemetry source and ITSM adapter maps one recorded document into a canonical event or a sync marker, and is signed with the official API plus the Java SDK coordinate (or the words "no official Java SDK"). `LiveSync` and `LiveRead` open the official HTTP, UDP, or file exchange when a `LinkTarget` is supplied, then pass the response through that mapper. Vendor SDKs named in the signatures are on the classpath. Unit tests call a local server, not the vendor cloud. A production tenant still needs its own URL and credentials. `compose.yaml` lists neo4j, postgres, kafka, and otel-collector with loopback ports; `mvn verify` does not start them. `docker compose up` starts them when a Docker daemon is available. Terraform files are not applied and do not create a cloud cluster. `ConsoleMain` serves a loopback operator console and a loopback SSH bastion. With `--okta-issuer` the console requires Okta login; Google, Microsoft, and Apple are social IdPs on that Okta app. `--okta-issuer loopback` starts a local issuer with the same authorize/token/userinfo paths. Without `--okta-issuer` the OIDC provider stays unlinked. Administration reports the bastion listen address when that port answers, and which compose ports answer. `AlignMain` compares one system's logs with its documentation, reports missing manuals, silent documented components, and undocumented log parts, then drafts ITSM tickets.
 
 ---
 
@@ -179,6 +179,20 @@ mvn -pl eslar-gateway exec:java -Dexec.args="--listen 127.0.0.1:8088 --neuro 127
 ```
 
 `docker compose up -d` starts neo4j, postgres, kafka, and otel-collector on loopback when Colima or another Docker daemon is running.
+
+Compare logs with documentation and draft tickets:
+
+```bash
+PYTHONPATH=eslar-neuro python3 -m softai_eslar_neuro.train_align --out /tmp/eslar-align.weights
+mvn -pl eslar-learn exec:java -Dexec.args="--system loki --docs path/to/manual.md --log path/to/node.log --itsm jira"
+```
+
+When a gap remains, the operator can teach the alignment head. `--teacher operator` records the note. `--teacher janusz` calls the local Ollama chat that softai-dev uses. `grok`, `claude`, `openai`, and `antigravity` are separate teachers and stay unlinked until `--teacher-token` (and for Antigravity also `--teacher-url`) is set.
+
+```bash
+mvn -pl eslar-learn exec:java -Dexec.args="--system loki --docs path/to/manual.md --log path/to/node.log --teacher operator --note 'compactor writes chunks' --label 0.2 --teach-out /tmp/eslar-lessons.tsv"
+PYTHONPATH=eslar-neuro python3 -m softai_eslar_neuro.train_align --out /tmp/eslar-align.weights --extra /tmp/eslar-lessons.tsv
+```
 
 A real Okta tenant uses `--okta-issuer https://example.okta.com/oauth2/default --okta-client-id …` and optional `--okta-idp-google`, `--okta-idp-microsoft`, `--okta-idp-apple`.
 
