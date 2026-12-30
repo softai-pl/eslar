@@ -17,8 +17,8 @@
     <module>eslar-connectors</module>
     <module>eslar-brain</module>
     <module>eslar-sandbox</module>
-    <module>eslar-gateway</module>
     <module>eslar-ssh-bastion</module>
+    <module>eslar-gateway</module>
   </modules>
 
   <properties>
@@ -37,6 +37,7 @@
     <sentry.version>8.69.0</sentry.version>
     <splunk.logging.version>1.11.12</splunk.logging.version>
     <grpc.version>1.68.1</grpc.version>
+    <sshd.version>2.14.0</sshd.version>
   </properties>
 
   <dependencyManagement>
@@ -129,6 +130,11 @@
         <groupId>org.apache.tomcat</groupId>
         <artifactId>annotations-api</artifactId>
         <version>6.0.53</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.sshd</groupId>
+        <artifactId>sshd-core</artifactId>
+        <version>${sshd.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

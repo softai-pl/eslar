@@ -9,9 +9,25 @@
   <artifactId>eslar-ssh-bastion</artifactId>
   <dependencies>
     <dependency>
+      <groupId>org.apache.sshd</groupId>
+      <artifactId>sshd-core</artifactId>
+    </dependency>
+    <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <configuration>
+          <mainClass>pl.softai.eslar.bastion.BastionMain</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

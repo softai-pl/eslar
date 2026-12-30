@@ -41,8 +41,8 @@ final class AdminHandler implements ConsoleHandler {
     body.put("sources", String.join(", ", sources.names()));
     body.put("adapters", String.join(", ", adapters.names()));
     body.put("oidc", oidc.linked() ? "okta" : "unlinked");
-    body.put("bastion", "not listening");
-    body.put("cluster", "not listening");
+    body.put("bastion", ListenProbe.report(flags.get("bastion-listen")));
+    body.put("cluster", ClusterProbe.report());
     ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.json(body));
   }
 }

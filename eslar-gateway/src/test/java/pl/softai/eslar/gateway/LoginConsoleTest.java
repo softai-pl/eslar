@@ -71,6 +71,7 @@ class LoginConsoleTest {
       assertEquals(200, admin.statusCode());
       assertTrue(admin.body().contains("jira"));
       assertTrue(admin.body().contains("loki"));
+      assertTrue(admin.body().contains("not listening"));
     } finally {
       neuro.shutdownNow();
       oidc.close();
