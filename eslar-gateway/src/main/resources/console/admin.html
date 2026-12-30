@@ -11,7 +11,7 @@
     <div>
       <p class="brand">SoftAI ESLAR</p>
       <h1>Administracja</h1>
-      <p class="lead">Katalogi, OIDC, bastion i lokalne porty compose.</p>
+      <p class="lead">Katalogi, OIDC, bastion, porty compose i zgodność logów z dokumentacją.</p>
     </div>
     <nav>
       <a href="/">Recenzja</a>
@@ -25,6 +25,25 @@
       <p class="kicker">Stan</p>
       <dl id="admin"></dl>
       <p class="error" id="error" hidden></p>
+    </section>
+    <form id="align-form">
+      <label>System <input name="system" id="system" value="loki"></label>
+      <label>Dokumentacja <input name="docs" id="docs" placeholder="plik albo katalog manuala"></label>
+      <label>Log <input name="log" id="log" placeholder="plik albo katalog logów"></label>
+      <label>ITSM <select name="itsm" id="itsm"></select></label>
+      <label>Nauczyciel <select name="teacher" id="teacher"></select></label>
+      <label>Notatka <input name="note" id="note" placeholder="czego brakuje w dokumentacji albo w logach"></label>
+      <label>Etykieta <input name="label" id="label" placeholder="0..1"></label>
+      <label>Plik lekcji <input name="teach-out" id="teach-out" placeholder="ścieżka do pliku próbek"></label>
+      <div class="actions">
+        <button type="submit" id="align-btn">Porównaj z dokumentacją</button>
+        <button type="button" id="teach-btn">Naucz neuro</button>
+      </div>
+    </form>
+    <section class="board" aria-live="polite">
+      <p class="kicker">Uczenie systemu</p>
+      <p class="score" id="align-score">—</p>
+      <ul id="align-notes"></ul>
     </section>
   </main>
   <script src="/console.js"></script>

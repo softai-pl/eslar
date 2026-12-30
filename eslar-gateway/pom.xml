@@ -15,6 +15,11 @@
     </dependency>
     <dependency>
       <groupId>pl.softai</groupId>
+      <artifactId>eslar-learn</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>pl.softai</groupId>
       <artifactId>eslar-ssh-bastion</artifactId>
       <version>${project.version}</version>
     </dependency>

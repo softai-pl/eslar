@@ -102,6 +102,8 @@ input, select {
   color: var(--ink);
 }
 
+.actions { display: grid; gap: 10px; }
+
 button, .button {
   display: block;
   width: 100%;

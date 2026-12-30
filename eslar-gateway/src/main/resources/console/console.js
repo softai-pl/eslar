@@ -53,10 +53,16 @@ async function loadSession() {
 }
 
 async function loadCatalog() {
-  if (!form) return;
   const catalog = await (await fetch("/api/catalog")).json();
-  fillSelect(document.getElementById("source"), (catalog.sources || "").split(",").filter(Boolean), "bez źródła live");
-  fillSelect(document.getElementById("itsm"), (catalog.adapters || "").split(",").filter(Boolean), "bez ITSM");
+  if (form) {
+    fillSelect(document.getElementById("source"), (catalog.sources || "").split(",").filter(Boolean), "bez źródła live");
+    fillSelect(document.getElementById("itsm"), (catalog.adapters || "").split(",").filter(Boolean), "bez ITSM");
+  }
+  const alignForm = document.getElementById("align-form");
+  if (alignForm) {
+    fillSelect(document.getElementById("itsm"), (catalog.adapters || "").split(",").filter(Boolean), "bez ITSM");
+    fillSelect(document.getElementById("teacher"), (catalog.teachers || "").split(",").filter(Boolean), "operator");
+  }
 }
 
 async function loadBoard() {
@@ -102,6 +108,51 @@ if (form) {
       button.disabled = false;
     }
   });
+}
+
+function renderAlign(payload) {
+  const score = document.getElementById("align-score");
+  const notes = document.getElementById("align-notes");
+  if (!score || !notes) return;
+  notes.replaceChildren();
+  if (payload.error) {
+    score.textContent = "—";
+    if (error) {
+      error.hidden = false;
+      error.textContent = payload.error;
+    }
+    return;
+  }
+  if (error) error.hidden = true;
+  const lines = payload.notes || [];
+  const first = lines[0] || "";
+  score.textContent = first.startsWith("score: ") ? first.slice(7) : "—";
+  for (const line of lines.slice(first.startsWith("score: ") ? 1 : 0)) {
+    const item = document.createElement("li");
+    item.textContent = line;
+    notes.append(item);
+  }
+}
+
+async function postAlign(path) {
+  const alignForm = document.getElementById("align-form");
+  if (!alignForm) return;
+  const body = new URLSearchParams(new FormData(alignForm));
+  const response = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+  });
+  renderAlign(await response.json());
+}
+
+const alignForm = document.getElementById("align-form");
+if (alignForm) {
+  alignForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    postAlign("/api/align");
+  });
+  document.getElementById("teach-btn").addEventListener("click", () => postAlign("/api/teach"));
 }
 
 loadSession();

@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import pl.softai.eslar.connectors.AdapterCatalog;
 import pl.softai.eslar.ingestion.SourceCatalog;
+import pl.softai.eslar.learn.TeacherCatalog;
 
 final class CatalogHandler implements ConsoleHandler {
   @Override
@@ -19,9 +20,12 @@ final class CatalogHandler implements ConsoleHandler {
     SourceCatalog.registerStandard(sources);
     AdapterCatalog adapters = new AdapterCatalog();
     AdapterCatalog.registerStandard(adapters);
+    TeacherCatalog teachers = new TeacherCatalog();
+    TeacherCatalog.registerStandard(teachers);
     Map<String, String> body = new LinkedHashMap<>();
     body.put("sources", String.join(",", sources.names()));
     body.put("adapters", String.join(",", adapters.names()));
+    body.put("teachers", String.join(",", teachers.names()));
     ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.json(body));
   }
 }

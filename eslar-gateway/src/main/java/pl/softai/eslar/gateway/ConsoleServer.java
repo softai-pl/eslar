@@ -37,6 +37,8 @@ public final class ConsoleServer implements AutoCloseable {
     catalog.add(new ReviewHandler(flags, session, board));
     catalog.add(new CatalogHandler());
     catalog.add(new AdminHandler(flags, oidc, sessions));
+    catalog.add(new AlignHandler(flags));
+    catalog.add(new TeachHandler(flags));
     catalog.add(new SessionHandler(oidc, sessions));
     catalog.add(new LoginStartHandler(oidc, sessions, idps, flags));
     catalog.add(new CallbackHandler(oidc, sessions));
