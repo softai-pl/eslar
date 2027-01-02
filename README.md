@@ -187,10 +187,12 @@ PYTHONPATH=eslar-neuro python3 -m softai_eslar_neuro.train_align --out /tmp/esla
 mvn -pl eslar-learn exec:java -Dexec.args="--system loki --docs path/to/manual.md --log path/to/node.log --itsm jira"
 ```
 
+Lessons and neuro checkpoint paths go to a local SQLite ledger (`--learn-db`, or `learn.sqlite` beside the lesson file). Weight bytes stay in the checkpoint file. Postgres and Neo4j in compose are cluster services; they are not this ledger.
+
 When a gap remains, the operator can teach the alignment head. `--teacher operator` records the note. `--teacher janusz` calls the local Ollama chat that softai-dev uses. `grok`, `claude`, `openai`, and `antigravity` are separate teachers and stay unlinked until `--teacher-token` (and for Antigravity also `--teacher-url`) is set.
 
 ```bash
-mvn -pl eslar-learn exec:java -Dexec.args="--system loki --docs path/to/manual.md --log path/to/node.log --teacher operator --note 'compactor writes chunks' --label 0.2 --teach-out /tmp/eslar-lessons.tsv"
+mvn -pl eslar-learn exec:java -Dexec.args="--system loki --docs path/to/manual.md --log path/to/node.log --teacher operator --note 'compactor writes chunks' --label 0.2 --teach-out /tmp/eslar-lessons.tsv --learn-db /tmp/eslar-learn.sqlite"
 PYTHONPATH=eslar-neuro python3 -m softai_eslar_neuro.train_align --out /tmp/eslar-align.weights --extra /tmp/eslar-lessons.tsv
 ```
 

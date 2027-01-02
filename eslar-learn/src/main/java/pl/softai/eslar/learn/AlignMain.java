@@ -41,7 +41,7 @@ public final class AlignMain {
     java.nio.file.Path store = flags.get("teach-out") == null || flags.get("teach-out").isBlank()
         ? null
         : java.nio.file.Path.of(flags.get("teach-out"));
-    return new TeachRun().execute(teacher, manual, logs, report, note, label, store);
+    return new TeachRun().execute(teacher, manual, logs, report, note, label, store, LearnCatalogs.open(flags));
   }
 
   static Map<String, String> parse(String[] args) {

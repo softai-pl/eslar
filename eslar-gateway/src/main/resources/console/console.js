@@ -94,6 +94,8 @@ async function loadAdmin() {
   if (log && !log.value && payload.log) log.value = payload.log;
   if (root && !root.value && payload["neuro-root"]) root.value = payload["neuro-root"];
   if (weights && !weights.value && payload["align-weights"]) weights.value = payload["align-weights"];
+  const db = document.getElementById("learn-db");
+  if (db && !db.value && payload["learn-db"]) db.value = payload["learn-db"];
 }
 
 if (form) {
@@ -150,6 +152,25 @@ async function postAlign(path) {
     body,
   });
   renderAlign(await response.json());
+  await loadLessons();
+}
+
+async function loadLessons() {
+  const board = document.getElementById("lesson-notes");
+  if (!board) return;
+  const payload = await (await fetch("/api/lessons")).json();
+  board.replaceChildren();
+  if (payload.error) {
+    const item = document.createElement("li");
+    item.textContent = payload.error;
+    board.append(item);
+    return;
+  }
+  for (const line of payload.notes || []) {
+    const item = document.createElement("li");
+    item.textContent = line;
+    board.append(item);
+  }
 }
 
 const alignForm = document.getElementById("align-form");
@@ -165,3 +186,4 @@ loadSession();
 loadCatalog();
 loadBoard();
 loadAdmin();
+loadLessons();

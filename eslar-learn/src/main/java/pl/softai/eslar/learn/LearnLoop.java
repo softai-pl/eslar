@@ -29,7 +29,9 @@ public final class LearnLoop {
     lines.addAll(AlignMain.teach(flags, report));
     if (flags.get("teach-out") != null && !flags.get("teach-out").isBlank()) {
       lines.addAll(AlignTrainers.open(flags).retrain());
-      lines.addAll(neuroScore(flags));
+      List<String> scored = neuroScore(flags);
+      lines.addAll(scored);
+      recordCheckpoint(flags, scored);
     }
     return lines;
   }
@@ -47,5 +49,19 @@ public final class LearnLoop {
         ManualSources.open(flags, flags.getOrDefault("system", "system")).read(),
         LogSources.open(flags, flags.getOrDefault("system", "system")).read());
     return List.of("neuro: " + score);
+  }
+
+  private static void recordCheckpoint(Map<String, String> flags, List<String> scored) {
+    LearnCatalog catalog = LearnCatalogs.open(flags);
+    String weights = flags.get("align-weights");
+    if (catalog == null || weights == null || weights.isBlank()
+        || !java.nio.file.Files.isRegularFile(java.nio.file.Path.of(weights))) {
+      return;
+    }
+    Float score = null;
+    if (!scored.isEmpty() && scored.get(0).startsWith("neuro: ")) {
+      score = Float.parseFloat(scored.get(0).substring("neuro: ".length()).trim());
+    }
+    catalog.recordCheckpoint(flags.getOrDefault("system", "system"), weights, score, flags.get("teach-out"));
   }
 }

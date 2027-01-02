@@ -46,6 +46,7 @@ final class AdminHandler implements ConsoleHandler {
     body.put("log", flags.getOrDefault("log", ""));
     body.put("neuro-root", flags.getOrDefault("neuro-root", ""));
     body.put("align-weights", flags.getOrDefault("align-weights", ""));
+    body.put("learn-db", flags.getOrDefault("learn-db", ""));
     ConsoleIo.send(exchange, 200, "application/json; charset=utf-8", ConsoleIo.json(body));
   }
 }

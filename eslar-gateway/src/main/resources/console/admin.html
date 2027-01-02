@@ -38,6 +38,7 @@
       <label>Notatka <input name="note" id="note" placeholder="czego brakuje w dokumentacji albo w logach"></label>
       <label>Etykieta <input name="label" id="label" placeholder="0..1"></label>
       <label>Plik lekcji <input name="teach-out" id="teach-out" placeholder="ścieżka do pliku próbek"></label>
+      <label>Baza lekcji <input name="learn-db" id="learn-db" placeholder="learn.sqlite"></label>
       <div class="actions">
         <button type="submit" id="align-btn">Porównaj z dokumentacją</button>
         <button type="button" id="teach-btn">Naucz neuro</button>
@@ -47,6 +48,10 @@
       <p class="kicker">Uczenie systemu</p>
       <p class="score" id="align-score">—</p>
       <ul id="align-notes"></ul>
+    </section>
+    <section class="board">
+      <p class="kicker">Zapisane lekcje</p>
+      <ul id="lesson-notes"></ul>
     </section>
   </main>
   <script src="/console.js"></script>

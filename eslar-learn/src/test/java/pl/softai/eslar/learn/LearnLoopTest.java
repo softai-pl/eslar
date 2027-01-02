@@ -36,10 +36,15 @@ class LearnLoopTest {
     flags.put("teach-out", lessons.toString());
     flags.put("neuro-root", Path.of("..", "eslar-neuro").toAbsolutePath().normalize().toString());
     flags.put("align-weights", weights.toString());
+    flags.put("learn-db", workspace.resolve("learn.sqlite").toString());
     List<String> taught = LearnLoop.teach(flags);
     assertTrue(taught.stream().anyMatch(line -> line.startsWith("lesson: operator")));
     assertTrue(taught.stream().anyMatch(line -> line.startsWith("neuro: retrained")));
     assertTrue(taught.stream().anyMatch(line -> line.startsWith("neuro: 0.") || line.startsWith("neuro: 1.")));
+    assertTrue(taught.stream().anyMatch(line -> line.equals("catalog: lesson stored")));
     assertTrue(Files.isRegularFile(weights));
+    assertTrue(Files.isRegularFile(workspace.resolve("learn.sqlite")));
+    assertTrue(new SqliteLearnCatalog(workspace.resolve("learn.sqlite")).recentLessons(3).stream()
+        .anyMatch(line -> line.contains("compactor")));
   }
 }
